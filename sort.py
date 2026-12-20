@@ -61,6 +61,12 @@ def sort(cif_dir):
                       block["geom_angle_atom_site_label_3"][t], block["geom_angle"][t],
                       block["geom_angle_site_symmetry_1"][t], block["geom_angle_site_symmetry_2"][t],
                       block["geom_angle_site_symmetry_3"][t])
+            # a site is its label plus its symmetry code: skip angles that name one site twice
+            norm = lambda c: '.' if c in ('1_555', '?') else c
+            sites = {(temp_angle.atom1, norm(temp_angle.loc1)), (temp_angle.atom2, norm(temp_angle.loc2)),
+                     (temp_angle.atom3, norm(temp_angle.loc3))}
+            if len(sites) < 3:
+                continue
             if is_exist_bond(temp_angle.atom1, temp_angle.atom2, bond_list) and temp_angle.angle != 0:
                 if is_exist_bond(temp_angle.atom2, temp_angle.atom3, bond_list):
                     angle_list_n.append(t)
