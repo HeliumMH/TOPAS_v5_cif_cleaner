@@ -209,8 +209,10 @@ if clean_required:
                 if verbose: print('num of line elements not match with loop_')
                 ln = ln + 1
                 continue
-            for pair in itertools.permutations([line_content[1], line_content[2], line_content[3]],
-                                               2):  # check same atom site in angle [EVIL FUNCs]
+            # same atom site in angle: a site is its label plus its symmetry code, so an angle
+            # between two symmetry-equivalent atoms with the same label is kept
+            sites = [(line_content[k], line_content[k + 4].replace('1_555', '.')) for k in (1, 2, 3)]
+            for pair in itertools.permutations(sites, 2):
                 if pair[0] == pair[1]:
                     redundant = True
                     break
